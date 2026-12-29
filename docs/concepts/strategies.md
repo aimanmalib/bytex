@@ -61,9 +61,10 @@ is true once every registered indicator has enough input.
 
 ## Timers
 
-`SetTimer(name, interval, callback)` and `SetTimeAlert(name, at, callback)`
+`SetTimer(name, interval, callback: handler)` and `SetTimeAlert(name, at, handler)`
 run on the tradingRuntime thread; in backtests they fire deterministically relative
-to the data. Without a callback the event arrives in `OnTimeEvent`.
+to the data. Name the `callback` argument of `SetTimer`: the third position is the
+optional `start` time. Without a callback the event arrives in `OnTimeEvent`.
 
 ## Trading
 
